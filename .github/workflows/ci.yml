@@ -1,0 +1,70 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  selfcheck:
+    name: self-check (py${{ matrix.python }} / ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: 自检（39 项）
+        run: python scripts/self_check.py
+
+      - name: benchmark 注入评测
+        run: python bench_proofread.py
+
+      - name: CLI 冒烟
+        shell: bash
+        run: |
+          mkdir -p .ci-tmp
+          python scripts/proofread.py tests/fixtures/fix_sample.txt --report .ci-tmp/report.json --fix .ci-tmp/fixed.txt
+          python -c "import json; d=json.load(open('.ci-tmp/report.json',encoding='utf-8')); assert d['schema']=='cjk-proofread/1' and d['summary']['total']==22"
+          python -c "a=open('tests/fixtures/expected_fixed.txt','rb').read(); b=open('.ci-tmp/fixed.txt','rb').read(); assert a==b, (len(a),len(b))"
+
+  package:
+    name: validate package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 校验 frontmatter / 目录 / 文档
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          root = Path('.')
+          md = (root / 'SKILL.md').read_text(encoding='utf-8')
+          assert md.startswith('---')
+          fm = re.match(r'^---\n(.*?)\n---', md, re.S).group(1)
+          for k in ('name:', 'description:', 'agent_created: true'):
+              assert k in fm, k
+          for d in ('scripts', 'tests', 'docs'):
+              assert (root / d).is_dir(), d
+          for f in ('README.md', 'LICENSE', 'scripts/proofread.py', 'scripts/rules.py',
+                    'scripts/self_check.py', 'bench_proofread.py', 'docs/benchmark.html'):
+              assert (root / f).is_file(), f
+          print('package structure OK')
+          PY

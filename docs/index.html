@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cjk-proofread benchmark</title>
+<style>
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:32px;line-height:1.6}
+main{max-width:980px;margin:0 auto}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin:32px 0 10px;border-left:3px solid #38bdf8;padding-left:10px}
+.note{color:#94a3b8;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}
+.card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px}
+.card b{display:block;font-size:24px;color:#38bdf8}
+.card span{color:#94a3b8;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{border:1px solid #334155;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#1e293b}
+code{background:#1e293b;border-radius:4px;padding:1px 5px;color:#7dd3fc}
+</style></head><body><main>
+<h1>cjk-proofread · 注入式准确率评测</h1>
+<p class="note">规则表 220 条 · 基准文 218 字 · 注入 14 处已知错误 · 干净基准文误报 0 处</p>
+<div class="cards">
+<div class="card"><b>14 / 14</b><span>召回 recall</span></div>
+<div class="card"><b>100.00%</b><span>精确 precision</span></div>
+<div class="card"><b>0</b><span>干净基准文误报</span></div>
+<div class="card"><b>220</b><span>规则总数</span></div>
+</div>
+<h2>逐条注入结果</h2>
+<table><thead><tr><th>原文</th><th>注入后</th><th>期望规则</th><th>结果</th></tr></thead><tbody><tr><td><code>常见问题。编辑</code></td><td><code>常见问题,编辑</code></td><td><code>PUNCT_HALF_COMMA</code></td><td>命中</td></tr><tr><td><code>词语的用法，例如</code></td><td><code>词语的用法,例如</code></td><td><code>PUNCT_HALF_COMMA</code></td><td>命中</td></tr><tr><td><code>15%~30%</code></td><td><code>15~30%</code></td><td><code>NUM_PERCENT_RANGE</code></td><td>命中</td></tr><tr><td><code>提升出版质量。</code></td><td><code>提升出版质量.</code></td><td><code>PUNCT_HALF_PERIOD</code></td><td>命中</td></tr><tr><td><code>A123</code></td><td><code>Ａ１２３</code></td><td><code>NUM_FULLWIDTH_ALNUM</code></td><td>命中</td></tr><tr><td><code>计划于年底</code></td><td><code>计画于年底</code></td><td><code>VARIANT</code></td><td>命中</td></tr><tr><td><code>订单系统</code></td><td><code>定单系统</code></td><td><code>VARIANT</code></td><td>命中</td></tr><tr><td><code>参与意见征集</code></td><td><code>参预意见征集</code></td><td><code>VARIANT</code></td><td>命中</td></tr><tr><td><code>答复各位作者，具体安排</code></td><td><code>答覆各位作者，具体安排</code></td><td><code>VARIANT</code></td><td>命中</td></tr><tr><td><code>答覆各位作者，具体安排</code></td><td><code>答覆各位作者;具体安排</code></td><td><code>PUNCT_HALF_SEMI</code></td><td>命中</td></tr><tr><td><code>（见第3章）</code></td><td><code>(见第3章)</code></td><td><code>PUNCT_HALF_PAREN</code></td><td>命中</td></tr><tr><td><code>迫不及待地打开</code></td><td><code>迫不急待地打开</code></td><td><code>TYPO</code></td><td>命中</td></tr><tr><td><code>详见附录……</code></td><td><code>详见附录...</code></td><td><code>PUNCT_ELLIPSIS_DOTS</code></td><td>命中</td></tr><tr><td><code>——作者名</code></td><td><code>--作者名</code></td><td><code>PUNCT_DASH_HALF</code></td><td>命中</td></tr></tbody></table>
+<h2>真实文本误报观测</h2><p class='note'>HTML 报告先剥标签再校对；命中含真问题与可能的误报，需人工复核。</p><table><thead><tr><th>文件</th><th>字数</th><th>命中</th><th>每万字</th><th>分类</th></tr></thead><tbody><tr><td>CJK-CTX-Leaderboard.html</td><td>2754</td><td>3</td><td>10.9</td><td>{&quot;标点&quot;: 3}</td></tr><tr><td>路径B四赛道决策报告.html</td><td>4522</td><td>4</td><td>8.8</td><td>{&quot;数字&quot;: 1, &quot;标点&quot;: 3}</td></tr><tr><td>GitHub万星项目与技能研究报告.html</td><td>4337</td><td>2</td><td>4.6</td><td>{&quot;标点&quot;: 2}</td></tr></tbody></table>
+<p class="note" style="margin-top:28px">由 bench_proofread.py 自动生成。注入式评测衡量“已知错误能否检出”，不代表真实文本上的召回上限。</p>
+</main></body></html>

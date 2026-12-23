@@ -1,0 +1,235 @@
+{
+  "schema": "cjk-proofread-bench/1",
+  "rules": 220,
+  "base_chars": 218,
+  "clean_issues": 0,
+  "mutated": {
+    "expected": 14,
+    "detected": 14,
+    "precision": 1.0,
+    "recall": 1.0,
+    "spurious": [],
+    "details": [
+      {
+        "rule": "PUNCT_HALF_COMMA",
+        "offset": 12,
+        "end": 19,
+        "old": "常见问题。编辑",
+        "new": "常见问题,编辑",
+        "hit": true
+      },
+      {
+        "rule": "PUNCT_HALF_COMMA",
+        "offset": 29,
+        "end": 37,
+        "old": "词语的用法，例如",
+        "new": "词语的用法,例如",
+        "hit": true
+      },
+      {
+        "rule": "NUM_PERCENT_RANGE",
+        "offset": 87,
+        "end": 93,
+        "old": "15%~30%",
+        "new": "15~30%",
+        "hit": true
+      },
+      {
+        "rule": "PUNCT_HALF_PERIOD",
+        "offset": 109,
+        "end": 116,
+        "old": "提升出版质量。",
+        "new": "提升出版质量.",
+        "hit": true
+      },
+      {
+        "rule": "NUM_FULLWIDTH_ALNUM",
+        "offset": 121,
+        "end": 125,
+        "old": "A123",
+        "new": "Ａ１２３",
+        "hit": true
+      },
+      {
+        "rule": "VARIANT",
+        "offset": 130,
+        "end": 135,
+        "old": "计划于年底",
+        "new": "计画于年底",
+        "hit": true
+      },
+      {
+        "rule": "VARIANT",
+        "offset": 139,
+        "end": 143,
+        "old": "订单系统",
+        "new": "定单系统",
+        "hit": true
+      },
+      {
+        "rule": "VARIANT",
+        "offset": 149,
+        "end": 155,
+        "old": "参与意见征集",
+        "new": "参预意见征集",
+        "hit": true
+      },
+      {
+        "rule": "VARIANT",
+        "offset": 162,
+        "end": 173,
+        "old": "答复各位作者，具体安排",
+        "new": "答覆各位作者，具体安排",
+        "hit": true
+      },
+      {
+        "rule": "PUNCT_HALF_SEMI",
+        "offset": 162,
+        "end": 173,
+        "old": "答覆各位作者，具体安排",
+        "new": "答覆各位作者;具体安排",
+        "hit": true
+      },
+      {
+        "rule": "PUNCT_HALF_PAREN",
+        "offset": 176,
+        "end": 182,
+        "old": "（见第3章）",
+        "new": "(见第3章)",
+        "hit": true
+      },
+      {
+        "rule": "TYPO",
+        "offset": 185,
+        "end": 192,
+        "old": "迫不及待地打开",
+        "new": "迫不急待地打开",
+        "hit": true
+      },
+      {
+        "rule": "PUNCT_ELLIPSIS_DOTS",
+        "offset": 199,
+        "end": 206,
+        "old": "详见附录……",
+        "new": "详见附录...",
+        "hit": true
+      },
+      {
+        "rule": "PUNCT_DASH_HALF",
+        "offset": 211,
+        "end": 216,
+        "old": "——作者名",
+        "new": "--作者名",
+        "hit": true
+      }
+    ]
+  },
+  "corpus": [
+    {
+      "file": "CJK-CTX-Leaderboard.html",
+      "chars": 2754,
+      "issues": 3,
+      "error": 1,
+      "warn": 2,
+      "info": 0,
+      "per_10k": 10.9,
+      "by_category": {
+        "标点": 3
+      },
+      "samples": [
+        {
+          "line": 12,
+          "col": 14,
+          "rule": "PUNCT_HALF_QUOTE",
+          "match": "\"",
+          "suggestion": "“…”"
+        },
+        {
+          "line": 12,
+          "col": 19,
+          "rule": "PUNCT_HALF_QUOTE",
+          "match": "\"",
+          "suggestion": "“…”"
+        },
+        {
+          "line": 22,
+          "col": 8,
+          "rule": "PUNCT_HALF_PAREN",
+          "match": "(原文 token − 压缩文 toke",
+          "suggestion": "（…）"
+        }
+      ]
+    },
+    {
+      "file": "路径B四赛道决策报告.html",
+      "chars": 4522,
+      "issues": 4,
+      "error": 1,
+      "warn": 3,
+      "info": 0,
+      "per_10k": 8.8,
+      "by_category": {
+        "数字": 1,
+        "标点": 3
+      },
+      "samples": [
+        {
+          "line": 29,
+          "col": 38,
+          "rule": "NUM_PERCENT_RANGE",
+          "match": "60–90%",
+          "suggestion": "60%~90%"
+        },
+        {
+          "line": 36,
+          "col": 35,
+          "rule": "PUNCT_SINGLE_ELLIPSIS",
+          "match": "…",
+          "suggestion": "……"
+        },
+        {
+          "line": 36,
+          "col": 114,
+          "rule": "PUNCT_SINGLE_ELLIPSIS",
+          "match": "…",
+          "suggestion": "……"
+        },
+        {
+          "line": 39,
+          "col": 118,
+          "rule": "PUNCT_SINGLE_ELLIPSIS",
+          "match": "…",
+          "suggestion": "……"
+        }
+      ]
+    },
+    {
+      "file": "GitHub万星项目与技能研究报告.html",
+      "chars": 4337,
+      "issues": 2,
+      "error": 0,
+      "warn": 2,
+      "info": 0,
+      "per_10k": 4.6,
+      "by_category": {
+        "标点": 2
+      },
+      "samples": [
+        {
+          "line": 84,
+          "col": 27,
+          "rule": "PUNCT_SINGLE_ELLIPSIS",
+          "match": "…",
+          "suggestion": "……"
+        },
+        {
+          "line": 134,
+          "col": 102,
+          "rule": "PUNCT_SINGLE_ELLIPSIS",
+          "match": "…",
+          "suggestion": "……"
+        }
+      ]
+    }
+  ]
+}
